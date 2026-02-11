@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le LYCEEN - Digital Magazine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .article-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        
+        .article-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .article-card:hover .article-image {
+            transform: scale(1.08);
+        }
+        
+        .article-image {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .category-badge {
+            transition: all 0.3s ease;
+        }
+        
+        .category-badge:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: #000;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .skeleton {
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .search-bar {
+            transition: all 0.3s ease;
+        }
+        
+        .search-bar:focus-within {
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <h1 class="font-display text-3xl font-black tracking-tight">Le lycéen</h1>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" class="nav-link text-gray-900 font-medium hover:text-purple-600">Home</a>
+                    <a href="#lat" class="nav-link text-gray-600 font-medium hover:text-purple-600">Latest Articles</a>
+                    <a href="#lat" class="nav-link text-gray-600 font-medium hover:text-purple-600">Trending Now</a>
+                    <a href="#li" class="nav-link text-gray-600 font-medium hover:text-purple-600">Follow Us</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-search text-lg"></i>
+                    </button>
+                    <button class="hidden md:block bg-black text-white px-6 py-2 rounded-full font-medium hover:bg-gray-800 transition">
+                        Subscribe
+                    </button>
+                    <button class="md:hidden text-gray-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <h2 class="font-display text-5xl md:text-6xl font-black leading-tight mb-6">
+                        La technologie
+                    </h2>
+                    <p class="text-xl text-white/90 mb-8 leading-relaxed">
+                        BY LE LYCEEN
+                    </p>
+                    <div class="flex items-center space-x-6">
+                        <!-- <button class="bg-white text-purple-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition"
+                            WRK HNA
+                        </button>>-->
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl transform hover:scale-105 transition duration-500">
+                        <img src="https://www.firsi.org/sites/default/files/2023-03/Devanture.jpg" alt="Featured" class="w-full h-96 object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="bg-white py-8 px-4 shadow-sm">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex overflow-x-auto space-x-4 pb-2">
+                <button class="category-badge bg-gray-100 text-gray-700 px-6 py-2 rounded-full font-medium whitespace-nowrap hover:bg-gray-200">
+                    <i class="fas fa-laptop mr-2"></i>sécurité
+                <button class="category-badge bg-gray-100 text-gray-700 px-6 py-2 rounded-full font-medium whitespace-nowrap hover:bg-gray-200">
+                    <i class="fas fa-seedling mr-2"></i>L'agriculture
+                </button>
+                
+                </button>
+                <button class="category-badge bg-gray-100 text-gray-700 px-6 py-2 rounded-full font-medium whitespace-nowrap hover:bg-gray-200">
+                    <i class="fas fa-book mr-2"></i>Education
+                </button>
+                <button class="category-badge bg-gray-100 text-gray-700 px-6 py-2 rounded-full font-medium whitespace-nowrap hover:bg-gray-200">
+                    <i class="fas fa-users mr-2"></i>Society
+                </button>
+                <section id="lat">
+                </section>
+                <button class="category-badge bg-gray-100 text-gray-700 px-6 py-2 rounded-full font-medium whitespace-nowrap hover:bg-gray-200">
+                    <i class="fas fa-lightbulb mr-2"></i>innovation
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="max-w-7xl mx-auto px-4 py-16">
+        <div class="grid lg:grid-cols-3 gap-12">
+            
+            <!-- Articles Grid -->
+            <div class="lg:col-span-2">
+                <h3 class="font-display text-3xl font-bold mb-8">Latest Articles</h3>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    
+                    <!-- Article Card 1 -->
+                    <article class="article-card bg-white rounded-xl overflow-hidden shadow-lg">
+                        <div class="overflow-hidden">
+                            <img src="https://th.bing.com/th/id/R.8aa8e3bed8a2889832a3770b639c4ec2?rik=cNftehQNrKcWYg&pid=ImgRaw&r=0" alt="Article" class="article-image w-full h-56 object-cover">
+                        </div>
+                        <section id="latest"></section>
+                        <div class="p-6">
+                            <span class="inline-block bg-purple-100 text-purple-600 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+                                Sécurité
+                            </span>
+                            <h4 class="font-display text-xl font-bold mb-3 hover:text-purple-600 transition">
+                                AI Revolution: How Machine Learning is Changing Everything
+                            </h4>
+                            <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                                Discover the latest breakthroughs in artificial intelligence and their impact on daily life.
+                            </p>
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="far fa-clock mr-2"></i>8 min read
+                                </span>
+                                <span>Feb 12, 2026</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Article Card 2 -->
+                    <article class="article-card bg-white rounded-xl overflow-hidden shadow-lg">
+                        <div class="overflow-hidden">
+                            <img src="https://th.bing.com/th/id/R.5b2bf18d566bbcc9b0c01447ab013a85?rik=Oi5HV598WXgPmw&pid=ImgRaw&r=0" alt="Article" class="article-image w-full h-56 object-cover">
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block bg-blue-100 text-blue-600 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+                                Agriculture
+                            </span>
+                            <h4 class="font-display text-xl font-bold mb-3 hover:text-purple-600 transition">
+                                Hidden Gems: 10 Underrated European Destinations
+                            </h4>
+                            <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                                Escape the crowds and explore these breathtaking European locations that tourists often miss.
+                            </p>
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="far fa-clock mr-2"></i>6 min read
+                                </span>
+                                <span>Feb 12, 2026</span>
+                            </div>
+                        </div>
+                                                    <section id="li"></section>
+                    </article>
+
+                    <!-- Article Card 3 -->
+                    <article class="article-card bg-white rounded-xl overflow-hidden shadow-lg">
+                        <div class="overflow-hidden">
+                            <img src="https://th.bing.com/th/id/R.fcd2540ce1a8abaafdcb9239671e04b4?rik=cTrSi9Wvu4CYPQ&pid=ImgRaw&r=0" alt="Article" class="article-image w-full h-56 object-cover">
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block bg-green-100 text-green-600 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+                                Education
+                            </span>
+                            <h4 class="font-display text-xl font-bold mb-3 hover:text-purple-600 transition">
+                                Mindfulness in the Modern Age: A Complete Guide
+                            </h4>
+                            <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                                Learn practical techniques to reduce stress and find balance in today's fast-paced world.
+                            </p>
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="far fa-clock mr-2"></i>7 min read
+                                </span>
+                                <span>Feb 12, 2026</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Article Card 4 -->
+                    <article class="article-card bg-white rounded-xl overflow-hidden shadow-lg">
+                        <div class="overflow-hidden">
+                            <img src="https://www.serviceacademy.lu/wp-content/uploads/2021/10/technologie-entreprise.jpg" alt="Article" class="article-image w-full h-56 object-cover">
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block bg-orange-100 text-orange-600 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+                                société
+                            </span>
+                            <h4 class="font-display text-xl font-bold mb-3 hover:text-purple-600 transition">
+                                Farm to Table: The Rise of Sustainable Dining
+                            </h4>
+                            <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                                Explore how restaurants are embracing local ingredients and sustainable practices.
+                            </p>
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="far fa-clock mr-2"></i>5 min read
+                                </span>
+                                <span>Feb 12, 2026</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Article Card 5 -->
+                    <article class="article-card bg-white rounded-xl overflow-hidden shadow-lg">
+                        <div class="overflow-hidden">
+                            <img src="https://www.vdi-nachrichten.com/wp-content/uploads/2024/05/panthermedia_B374125652_7952x5304-scaled.jpg" alt="Article" class="article-image w-full h-56 object-cover">
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block bg-pink-100 text-pink-600 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+                                Innovation
+                            </span>
+                            <h4 class="font-display text-xl font-bold mb-3 hover:text-purple-600 transition">
+                                Contemporary Art: Voices Shaping the Future
+                            </h4>
+                            <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                                Meet the emerging artists who are redefining what art means in the 21st century.
+                            </p>
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="far fa-clock mr-2"></i>9 min read
+                                </span>
+                                <span>Feb 12, 2026</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+               <!-- <!-- 
+                <div class="text-center mt-12">
+                    <button class="bg-gray-900 text-white px-10 py-3 rounded-full font-semibold hover:bg-gray-800 transition transform hover:scale-105">
+                        Load More Articles
+                    </button>
+                </div> -->
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="lg:col-span-1">
+                
+                <!-- Newsletter -->
+                <div class="bg-gradient-to-br from-purple-600 to-blue-500 text-white rounded-xl p-8 mb-8 shadow-lg">
+                    <h4 class="font-display text-2xl font-bold mb-3">Stay Updated</h4>
+                    <p class="text-white/90 text-sm mb-6">Get the latest stories delivered to your inbox weekly.</p>
+                    <input type="email" placeholder="Your email address" class="w-full px-4 py-3 rounded-lg mb-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-white">
+                    <button class="w-full bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                        Subscribe Now
+                    </button>
+                </div>
+
+                <!-- Trending -->
+                <div class="bg-white rounded-xl p-6 shadow-lg mb-8">
+                    <h4 class="font-display text-2xl font-bold mb-6">Trending Now</h4>
+                    
+                    <div class="space-y-6">
+                        <div class="flex space-x-4 group cursor-pointer">
+                            <span class="text-3xl font-bold text-gray-300 group-hover:text-purple-600 transition">01</span>
+                            <div>
+                                <h5 class="font-semibold group-hover:text-purple-600 transition mb-1">
+                                    utilisation de la technologie dans la vie quotidienne
+                                </h5>
+                                <p class="text-xs text-gray-500">12.4K views</p>
+                            </div>
+                        </div>
+
+                        <div class="flex space-x-4 group cursor-pointer">
+                            <span class="text-3xl font-bold text-gray-300 group-hover:text-purple-600 transition">02</span>
+                            <div>
+                                <h5 class="font-semibold group-hover:text-purple-600 transition mb-1">
+                                    Sécurité et éthique du numérique
+                                </h5>
+                                <p class="text-xs text-gray-500">10.2K views</p>
+                            </div>
+                        </div>
+
+                        <div class="flex space-x-4 group cursor-pointer">
+                            <span class="text-3xl font-bold text-gray-300 group-hover:text-purple-600 transition">03</span>
+                            <div>
+                                <h5 class="font-semibold group-hover:text-purple-600 transition mb-1">
+                                     La technologie et la transformation des villes
+                                </h5>
+                                <p class="text-xs text-gray-500">9.8K views</p>
+                            </div>
+                        </div>
+
+                        <div class="flex space-x-4 group cursor-pointer">
+                            <span class="text-3xl font-bold text-gray-300 group-hover:text-purple-600 transition">04</span>
+                            <div>
+                                <h5 class="font-semibold group-hover:text-purple-600 transition mb-1">
+                                   Innovations dans la technologie
+                                </h5>
+                                <p class="text-xs text-gray-500">8.5K views</p>
+                            </div>
+                        </div>
+
+                        <div class="flex space-x-4 group cursor-pointer">
+                            <span class="text-3xl font-bold text-gray-300 group-hover:text-purple-600 transition">05</span>
+                            <div>
+                                <h5 class="font-semibold group-hover:text-purple-600 transition mb-1">
+                                   Technologie et société 
+                                </h5>
+                                <p class="text-xs text-gray-500">7.9K views</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Media -->
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <h4 class="font-display text-2xl font-bold mb-6">Follow Us</h4>
+                    <div class="grid grid-cols-2 gap-3">
+                        <a href="" class="bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition">
+                            <i class="fab fa-facebook-f mr-2"></i>Facebook
+                        </a>
+                        <button class="bg-blue-400 text-white py-3 rounded-lg hover:bg-blue-500 transition">
+                            <i class="fab fa-twitter mr-2"></i>Twitter
+                        </button>
+                        <a href="https://www.instagram.com/grouplelyceen/" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-lg hover:opacity-90 transition">
+                            <i class="fab fa-instagram mr-2"></i>Instagram
+                        </a>
+                        <button class="bg-red-600 text-white py-3 rounded-lg hover:bg-red-700 transition">
+                            <i class="fab fa-youtube mr-2"></i>YouTube
+                        </button>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="font-display text-2xl font-bold mb-4">Le lycéen</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        our email: gr.lelyceen@gmail.com
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Categories</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition">sécurité</a></li>
+                        <li><a href="#" class="hover:text-white transition">agriculture</a></li>
+                        <li><a href="#" class="hover:text-white transition">education</a></li>
+                        <li><a href="#" class="hover:text-white transition">innovation</a></li>
+                    </ul>
+                </div>
+                <!--
+                <div>
+                    <h4 class="font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition">Advertise</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition">ENAAAAA</a></li>
+                        <li><a href="#" class="hover:text-white transition">RAAAAK</a></li>
+                        <li><a href="#" class="hover:text-white transition">WAAA</a></li>
+                        <li><a href="#" class="hover:text-white transition">HADCHI DIALNA</a></li>
+                    </ul>-->
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">
+                    © 2026 gr.lelycéen All rights reserved.
+                </p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-facebook-f text-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-twitter text-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-instagram text-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-linkedin-in text-lg"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll animation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Article cards interaction
+        document.querySelectorAll('.article-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const title = this.querySelector('h4').textContent;
+                console.log('Article clicked:', title);
+                // Here you could navigate to article page
+            });
+        });
+
+        // Category filter
+        document.querySelectorAll('.category-badge').forEach(badge => {
+            badge.addEventListener('click', function() {
+                document.querySelectorAll('.category-badge').forEach(b => {
+                    b.classList.remove('bg-black', 'text-white');
+                    b.classList.add('bg-gray-100', 'text-gray-700');
+                });
+                this.classList.remove('bg-gray-100', 'text-gray-700');
+                this.classList.add('bg-black', 'text-white');
+            });
+        });
+
+        // Newsletter form
+        const newsletterForm = document.querySelector('input[type="email"]');
+        const subscribeBtn = document.querySelector('.bg-gradient-to-br button');
+        
+        subscribeBtn.addEventListener('click', function() {
+            const email = newsletterForm.value;
+            if (email && email.includes('@')) {
+                alert('Thank you for subscribing! 🎉');
+                newsletterForm.value = '';
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.article-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.md\\:hidden button');
+        mobileMenuBtn.addEventListener('click', function() {
+            alert('Mobile menu would open here');
+        });
+    </script>
+
+</body>
+</html>
